@@ -25,7 +25,8 @@ export const generalLimiter = rateLimit({
   legacyHeaders: false,
   handler: rateLimitHandler,
   store: createRedisStore("rl:general:"),
-  skip: () => isTestEnv, // don't rate-limit during automated tests
+  skip: () => isTestEnv,
+  passOnStoreError: true, // if Redis is unreachable, let the request through instead of returning 500
 });
 
 export const strictLimiter = rateLimit({
@@ -36,4 +37,5 @@ export const strictLimiter = rateLimit({
   handler: rateLimitHandler,
   store: createRedisStore("rl:strict:"),
   skip: () => isTestEnv,
+  passOnStoreError: true,
 });
